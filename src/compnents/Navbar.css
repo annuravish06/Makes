@@ -1,0 +1,147 @@
+/* components/Navbar.css */
+.m360-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(58, 181, 240, 0.2);
+  padding: 0 1rem;
+}
+
+.m360-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.m360-logo {
+  font-family: var(--ff-head);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--deep);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.m360-logo span {
+  color: var(--accent);
+}
+
+.m360-nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.m360-nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.m360-nav-links a:hover {
+  color: var(--deep);
+}
+
+.m360-nav-cta {
+  background: linear-gradient(135deg, #0a8fd4, #1ca8e8);
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(10, 143, 212, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.m360-nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(10, 143, 212, 0.45);
+}
+
+.m360-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.m360-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--deep);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.m360-mobile-menu {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(58, 181, 240, 0.2);
+  z-index: 199;
+  padding: 1rem;
+}
+
+.m360-mobile-menu.open {
+  display: block;
+}
+
+.m360-mobile-menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.m360-mobile-menu a {
+  color: var(--deep);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  display: block;
+  padding: 8px 0;
+}
+
+/* Add to components/Navbar.css */
+.m360-nav {
+  animation: slideDown 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 768px) {
+  .m360-nav-links,
+  .m360-nav-cta {
+    display: none;
+  }
+  .m360-hamburger {
+    display: flex;
+  }
+}

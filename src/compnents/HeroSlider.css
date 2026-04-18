@@ -1,0 +1,458 @@
+/* components/HeroSlider.css - With Grid Background */
+.m360-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #c8eeff 0%, #e8f7ff 60%, #f5fbff 100%);
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Grid Background Pattern */
+.m360-grid-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: 
+    /* Vertical lines */
+    repeating-linear-gradient(
+      90deg,
+      rgba(10, 143, 212, 0.08) 0px,
+      rgba(10, 143, 212, 0.08) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
+    /* Horizontal lines */
+    repeating-linear-gradient(
+      0deg,
+      rgba(10, 143, 212, 0.08) 0px,
+      rgba(10, 143, 212, 0.08) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
+    /* Diagonal subtle lines */
+    repeating-linear-gradient(
+      45deg,
+      rgba(58, 181, 240, 0.03) 0px,
+      rgba(58, 181, 240, 0.03) 1px,
+      transparent 1px,
+      transparent 60px
+    );
+}
+
+/* Optional: Add dot pattern overlay for more depth */
+.m360-grid-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(
+    circle at 2px 2px,
+    rgba(10, 143, 212, 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 30px 30px;
+}
+
+.m360-slides-wrap {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  padding: 2rem 0;
+}
+
+.m360-slide {
+  display: flex;
+  align-items: center;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.m360-slide-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Content Styles */
+.m360-hero-content {
+  width: 100%;
+}
+
+.m360-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(10, 143, 212, 0.3);
+  color: var(--accent);
+  padding: 5px 12px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.m360-pulse {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: m360pulse 2s infinite;
+}
+
+@keyframes m360pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.7);
+  }
+}
+
+.m360-h1 {
+  font-family: var(--ff-head);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.75rem;
+  color: var(--deep);
+}
+
+.m360-highlight {
+  background: linear-gradient(135deg, #0a8fd4, #3ab5f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.m360-hero-p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+  font-weight: 400;
+}
+
+.m360-hero-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.m360-btn-primary,
+.m360-btn-outline {
+  text-align: center;
+  width: 100%;
+}
+
+.m360-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.m360-stat {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(58, 181, 240, 0.2);
+  border-radius: 10px;
+  padding: 0.6rem;
+  text-align: center;
+}
+
+.m360-stat-num {
+  font-family: var(--ff-head);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--deep);
+  line-height: 1;
+}
+
+.m360-stat-num span {
+  color: var(--accent);
+}
+
+.m360-stat-label {
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 3px;
+  font-weight: 500;
+}
+
+/* Image Styles - Shows below text on mobile */
+.m360-hero-image {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.m360-team-image {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(10, 100, 180, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.m360-team-image:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(10, 100, 180, 0.15);
+}
+
+.m360-wave {
+  line-height: 0;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.m360-wave svg {
+  display: block;
+  width: 100%;
+}
+
+/* Tablet Styles (768px and above) */
+@media (min-width: 768px) {
+  .m360-slide {
+    padding: 2rem 1.5rem 3rem;
+  }
+  
+  .m360-slide-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    flex-direction: row;
+  }
+  
+  /* Adjust grid size for tablet */
+  .m360-grid-background {
+    background-image: 
+      repeating-linear-gradient(
+        90deg,
+        rgba(10, 143, 212, 0.08) 0px,
+        rgba(10, 143, 212, 0.08) 1px,
+        transparent 1px,
+        transparent 50px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(10, 143, 212, 0.08) 0px,
+        rgba(10, 143, 212, 0.08) 1px,
+        transparent 1px,
+        transparent 50px
+      ),
+      repeating-linear-gradient(
+        45deg,
+        rgba(58, 181, 240, 0.03) 0px,
+        rgba(58, 181, 240, 0.03) 1px,
+        transparent 1px,
+        transparent 80px
+      );
+  }
+  
+  .m360-hero-badge {
+    padding: 6px 14px;
+    font-size: 11px;
+    margin-bottom: 1rem;
+  }
+  
+  .m360-pulse {
+    width: 7px;
+    height: 7px;
+  }
+  
+  .m360-h1 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  
+  .m360-hero-p {
+    font-size: 14px;
+    margin-bottom: 1.5rem;
+  }
+  
+  .m360-hero-btns {
+    flex-direction: row;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .m360-btn-primary,
+  .m360-btn-outline {
+    width: auto;
+  }
+  
+  .m360-stats {
+    gap: 0.75rem;
+  }
+  
+  .m360-stat {
+    padding: 0.8rem;
+  }
+  
+  .m360-stat-num {
+    font-size: 1.5rem;
+  }
+  
+  .m360-stat-label {
+    font-size: 10px;
+    margin-top: 4px;
+  }
+  
+  .m360-team-image {
+    max-width: 450px;
+    border-radius: 20px;
+  }
+}
+
+/* Desktop Styles (1024px and above) */
+@media (min-width: 1024px) {
+  .m360-slide-inner {
+    gap: 3rem;
+  }
+  
+  /* Larger grid for desktop */
+  .m360-grid-background {
+    background-image: 
+      repeating-linear-gradient(
+        90deg,
+        rgba(10, 143, 212, 0.08) 0px,
+        rgba(10, 143, 212, 0.08) 1px,
+        transparent 1px,
+        transparent 60px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(10, 143, 212, 0.08) 0px,
+        rgba(10, 143, 212, 0.08) 1px,
+        transparent 1px,
+        transparent 60px
+      ),
+      repeating-linear-gradient(
+        45deg,
+        rgba(58, 181, 240, 0.03) 0px,
+        rgba(58, 181, 240, 0.03) 1px,
+        transparent 1px,
+        transparent 100px
+      );
+  }
+  
+  .m360-h1 {
+    font-size: 2.2rem;
+  }
+  
+  .m360-hero-p {
+    font-size: 15px;
+  }
+  
+  .m360-stat-num {
+    font-size: 1.8rem;
+  }
+  
+  .m360-stat-label {
+    font-size: 11px;
+  }
+  
+  .m360-team-image {
+    max-width: 500px;
+  }
+  
+  .m360-team-image:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(10, 100, 180, 0.2);
+  }
+}
+
+/* Large Desktop Styles (1280px and above) */
+@media (min-width: 1280px) {
+  /* Even larger grid spacing for big screens */
+  .m360-grid-background {
+    background-image: 
+      repeating-linear-gradient(
+        90deg,
+        rgba(10, 143, 212, 0.08) 0px,
+        rgba(10, 143, 212, 0.08) 1px,
+        transparent 1px,
+        transparent 80px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(10, 143, 212, 0.08) 0px,
+        rgba(10, 143, 212, 0.08) 1px,
+        transparent 1px,
+        transparent 80px
+      ),
+      repeating-linear-gradient(
+        45deg,
+        rgba(58, 181, 240, 0.03) 0px,
+        rgba(58, 181, 240, 0.03) 1px,
+        transparent 1px,
+        transparent 120px
+      );
+  }
+  
+  .m360-grid-background::before {
+    background-size: 40px 40px;
+  }
+  
+  .m360-h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+  
+  .m360-hero-p {
+    font-size: 16px;
+  }
+  
+  .m360-team-image {
+    max-width: 550px;
+  }
+}
+
+
+
+.m360-hero .m360-hero-content {
+  animation: fadeInLeft 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.m360-hero .m360-hero-image {
+  animation: fadeInRight 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

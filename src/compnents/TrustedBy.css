@@ -1,0 +1,148 @@
+/* components/TrustedBy.css */
+.m360-trusted {
+  background: #fff;
+  padding: 3rem 1.5rem;
+}
+
+.m360-trusted-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.m360-trusted-label {
+  color: #b0c8d6;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Certifications Section */
+.m360-certifications {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(58, 181, 240, 0.15);
+}
+
+.m360-certification-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+}
+
+.m360-cert-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  transition: transform 0.3s ease;
+}
+
+.m360-cert-item:hover {
+  transform: translateY(-3px);
+}
+
+.m360-cert-image {
+  height: 60px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  filter: grayscale(0%);
+  transition: filter 0.3s ease;
+}
+
+.m360-cert-item:hover .m360-cert-image {
+  filter: brightness(1.05);
+}
+
+.m360-cert-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted, #4a7a9b);
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+/* Partners Section */
+.m360-partners-section {
+  margin-top: 1rem;
+}
+
+.m360-trusted-logos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.m360-trusted-logos span {
+  color: #b0c8d6;
+  font-family: var(--ff-head, 'Syne', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.m360-trusted-logos span:hover {
+  color: var(--accent, #0a8fd4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .m360-trusted {
+    padding: 2rem 1rem;
+  }
+  
+  .m360-certification-logos {
+    gap: 1.5rem;
+  }
+  
+  .m360-cert-image {
+    height: 45px;
+    max-width: 90px;
+  }
+  
+  .m360-cert-name {
+    font-size: 10px;
+  }
+  
+  .m360-trusted-logos {
+    gap: 1.25rem;
+  }
+  
+  .m360-trusted-logos span {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 580px) {
+  .m360-certification-logos {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  
+  .m360-cert-item {
+    flex-direction: row;
+    gap: 1rem;
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .m360-cert-image {
+    height: 35px;
+    max-width: 70px;
+  }
+  
+  .m360-trusted-logos {
+    gap: 1rem;
+  }
+  
+  .m360-trusted-logos span {
+    font-size: 10px;
+  }
+}

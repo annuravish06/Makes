@@ -1,0 +1,73 @@
+/* components/CTA.css */
+.m360-cta {
+  background: linear-gradient(180deg, #c8eeff 0%, #a0d8f5 100%);
+  padding: 4rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.m360-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
+}
+
+.m360-cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.m360-cta-btns {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.m360-cta-meta {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.m360-cta-meta span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .m360-cta {
+    padding: 3rem 1rem;
+  }
+  .m360-cta-btns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .m360-cta-meta {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+/* Add to components/CTA.css */
+.m360-cta {
+  animation: fadeInScale 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

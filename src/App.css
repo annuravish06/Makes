@@ -1,0 +1,177 @@
+/* App.css - Add these animation styles */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #e8f7ff;
+  color: #032d55;
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+:root {
+  --sky1: #f0faff;
+  --sky2: #c8eeff;
+  --sky3: #7ecff5;
+  --sky4: #3ab5f0;
+  --accent: #0a8fd4;
+  --deep: #032d55;
+  --muted: #4a7a9b;
+  --white: #fff;
+  --ff-head: 'Syne', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Global Section Animation Styles */
+.m360-section-animate {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1), transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.m360-section-animate.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Common Section Styles */
+.m360-section {
+  padding: 4rem 1.5rem;
+  position: relative;
+}
+
+.m360-sky-section {
+  background: linear-gradient(180deg, #e8f7ff 0%, #c8eeff 100%);
+  position: relative;
+  padding: 4rem 1.5rem;
+}
+
+.m360-white-section {
+  background: #fff;
+  position: relative;
+  padding: 4rem 1.5rem;
+}
+
+.m360-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.m360-tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.m360-title {
+  font-family: var(--ff-head);
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  margin-bottom: 1rem;
+  color: var(--deep);
+}
+
+.m360-sub {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 540px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Buttons */
+.m360-btn-primary,
+.m360-btn-outline {
+  padding: 10px 24px;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .m360-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .m360-results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .m360-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .m360-slide-inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .m360-slide-cards {
+    display: none;
+  }
+  .m360-why-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .m360-awards-grid {
+    grid-template-columns: 1fr;
+  }
+  .m360-testi-card {
+    min-width: calc(100% - 0px);
+    margin-right: 1rem;
+  }
+  .m360-sky-section,
+  .m360-white-section {
+    padding: 3rem 1rem;
+  }
+  .m360-title {
+    font-size: 1.8rem;
+  }
+  .m360-sub {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 580px) {
+  .m360-services-grid {
+    grid-template-columns: 1fr;
+  }
+  .m360-results-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .m360-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .m360-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  .m360-stat-num {
+    font-size: 1.3rem;
+  }
+  .m360-stat-label {
+    font-size: 10px;
+  }
+  .m360-hero-btns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .m360-btn-primary,
+  .m360-btn-outline {
+    text-align: center;
+  }
+}

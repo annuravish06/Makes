@@ -1,0 +1,71 @@
+/* components/Results.css */
+.m360-results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.m360-rcard {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgba(10, 100, 180, 0.09);
+}
+
+.m360-rnum {
+  font-family: var(--ff-head);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.m360-rlabel {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+  .m360-results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .m360-results-grid {
+    grid-template-columns: 1fr;
+  }
+  .m360-rcard {
+    padding: 1.25rem;
+  }
+  .m360-rnum {
+    font-size: 1.8rem;
+  }
+}
+/* Add to components/Results.css */
+.m360-rcard {
+  animation: scaleIn 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  animation-fill-mode: both;
+}
+
+.m360-rcard:nth-child(1) { animation-delay: 0.1s; }
+.m360-rcard:nth-child(2) { animation-delay: 0.2s; }
+.m360-rcard:nth-child(3) { animation-delay: 0.3s; }
+.m360-rcard:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

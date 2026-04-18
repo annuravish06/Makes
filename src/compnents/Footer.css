@@ -1,0 +1,133 @@
+/* components/Footer.css */
+footer {
+  background: #032d55;
+  padding: 2.5rem 1rem 1.5rem;
+  position: relative;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #3ab5f0, #0a8fd4, #7ecff5);
+}
+
+.m360-footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.m360-footer-logo {
+  font-family: var(--ff-head);
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.m360-footer-logo span {
+  color: #7ecff5;
+}
+
+.m360-footer-brand p {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 400;
+  max-width: 260px;
+}
+
+.m360-footer-col h5 {
+  font-family: var(--ff-head);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.m360-footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.m360-footer-col a {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.m360-footer-col a:hover {
+  color: #fff;
+}
+
+.m360-footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.m360-footer-bottom p {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 11px;
+}
+
+.m360-iso-badge {
+  background: rgba(58, 181, 240, 0.1);
+  border: 1px solid rgba(58, 181, 240, 0.2);
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-size: 10px;
+  color: #7ecff5;
+  font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+  .m360-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .m360-footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .m360-footer-brand p {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .m360-footer-brand {
+    text-align: center;
+  }
+  .m360-footer-col h5 {
+    text-align: center;
+  }
+  .m360-footer-col ul {
+    align-items: center;
+  }
+  .m360-footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}

@@ -1,0 +1,339 @@
+/* components/Services.css */
+.m360-services-section {
+  position: relative;
+  padding: 5rem 1.5rem;
+  background: linear-gradient(180deg, #e8f7ff 0%, #c8eeff 100%);
+  overflow: hidden;
+}
+
+/* Background Curves */
+.m360-services-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.m360-services-curve {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.5;
+}
+
+.curve-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(10, 143, 212, 0.25), transparent);
+  top: -200px;
+  right: -150px;
+  animation: floatCurve 15s ease-in-out infinite;
+}
+
+.curve-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(58, 181, 240, 0.2), transparent);
+  bottom: -150px;
+  left: -100px;
+  animation: floatCurve 12s ease-in-out infinite reverse;
+}
+
+.curve-3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(126, 207, 245, 0.2), transparent);
+  top: 40%;
+  left: 30%;
+  animation: floatCurve 18s ease-in-out infinite;
+}
+
+@keyframes floatCurve {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+/* Decorative Circles */
+.m360-services-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(10, 143, 212, 0.08);
+  border: 1px solid rgba(58, 181, 240, 0.15);
+}
+
+.circle-1 {
+  width: 80px;
+  height: 80px;
+  top: 15%;
+  right: 5%;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.circle-2 {
+  width: 50px;
+  height: 50px;
+  bottom: 20%;
+  left: 8%;
+  animation: pulse 5s ease-in-out infinite 1s;
+}
+
+.circle-3 {
+  width: 120px;
+  height: 120px;
+  top: 60%;
+  right: 10%;
+  animation: pulse 6s ease-in-out infinite 2s;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.6;
+  }
+}
+
+.m360-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header Styles - Centered */
+.m360-services-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.m360-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent, #0a8fd4);
+  background: rgba(10, 143, 212, 0.1);
+  padding: 0.25rem 1rem;
+  border-radius: 100px;
+  margin-bottom: 1rem;
+}
+
+.m360-title {
+  font-family: var(--ff-head, 'Syne', sans-serif);
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: var(--deep, #032d55);
+}
+
+.m360-title-highlight {
+  background: linear-gradient(135deg, #0a8fd4, #3ab5f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.m360-sub {
+  color: var(--muted, #4a7a9b);
+  font-size: 15px;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Services Grid */
+.m360-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* Service Card */
+.m360-scard {
+  position: relative;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(58, 181, 240, 0.2);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 4px 15px rgba(10, 100, 180, 0.08);
+  text-align: center;
+  animation: fadeInUp 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  animation-fill-mode: both;
+  overflow: hidden;
+}
+
+.m360-scard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(10, 100, 180, 0.15);
+  border-color: rgba(58, 181, 240, 0.4);
+  background: #fff;
+}
+
+/* Card Hover Effect */
+.m360-card-hover-effect {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #0a8fd4, #3ab5f0, #7ecff5);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+  border-radius: 0 0 20px 20px;
+}
+
+.m360-scard:hover .m360-card-hover-effect {
+  transform: scaleX(1);
+}
+
+/* Icon */
+.m360-sicon {
+  width: 70px;
+  height: 70px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  background: linear-gradient(135deg, #e0f4ff, #b8e6ff);
+  border: 1px solid rgba(58, 181, 240, 0.3);
+  transition: all 0.3s ease;
+}
+
+.m360-scard:hover .m360-sicon {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #d8eeff, #a8deff);
+  border-color: rgba(58, 181, 240, 0.5);
+}
+
+.m360-sicon-emoji {
+  font-size: 28px;
+}
+
+/* Card Content */
+.m360-scard h3 {
+  font-family: var(--ff-head, 'Syne', sans-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--deep, #032d55);
+  transition: color 0.3s ease;
+}
+
+.m360-scard:hover h3 {
+  color: var(--accent, #0a8fd4);
+}
+
+.m360-scard p {
+  color: var(--muted, #4a7a9b);
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Bottom Wave */
+.m360-services-wave {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  line-height: 0;
+  z-index: 1;
+}
+
+.m360-services-wave svg {
+  display: block;
+  width: 100%;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .m360-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .m360-services-section {
+    padding: 3rem 1rem;
+  }
+  
+  .m360-services-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .m360-scard {
+    padding: 1.5rem;
+  }
+  
+  .m360-sicon {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .m360-sicon-emoji {
+    font-size: 24px;
+  }
+  
+  .m360-scard h3 {
+    font-size: 1.1rem;
+  }
+  
+  .m360-scard p {
+    font-size: 13px;
+  }
+  
+  .circle-1,
+  .circle-2,
+  .circle-3 {
+    display: none;
+  }
+}
+
+@media (max-width: 580px) {
+  .m360-services-header {
+    margin-bottom: 2rem;
+  }
+  
+  .m360-title {
+    font-size: 1.6rem;
+  }
+  
+  .m360-sub {
+    font-size: 13px;
+  }
+}

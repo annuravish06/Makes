@@ -1,0 +1,330 @@
+/* components/Awards.css */
+.m360-awards-section {
+  position: relative;
+  padding: 5rem 1.5rem;
+  background: linear-gradient(180deg, #fff 0%, #f5faff 100%);
+  overflow: hidden;
+}
+
+.m360-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.m360-awards-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.m360-tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent, #0a8fd4);
+  margin-bottom: 0.75rem;
+  display: inline-block;
+  background: rgba(10, 143, 212, 0.1);
+  padding: 0.25rem 1rem;
+  border-radius: 100px;
+}
+
+.m360-title {
+  font-family: var(--ff-head, 'Syne', sans-serif);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: var(--deep, #032d55);
+}
+
+.m360-awards-highlight {
+  background: linear-gradient(135deg, #0a8fd4, #3ab5f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.m360-sub {
+  color: var(--muted, #4a7a9b);
+  font-size: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Awards Grid */
+.m360-awards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+/* Award Card */
+.m360-award-card {
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.m360-award-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(10, 143, 212, 0.15);
+}
+
+/* Image Wrapper */
+.m360-award-image-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.m360-award-image-container {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e0f4ff, #b8e6ff);
+}
+
+.m360-award-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  opacity: 0;
+}
+
+.m360-award-image.loaded {
+  opacity: 1;
+}
+
+.m360-award-card:hover .m360-award-image {
+  transform: scale(1.08);
+}
+
+.m360-image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 50%, rgba(3, 45, 85, 0.3) 100%);
+  pointer-events: none;
+}
+
+.m360-image-loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(10, 143, 212, 0.2);
+  border-top-color: var(--accent, #0a8fd4);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Award Badge */
+.m360-award-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #0a8fd4, #3ab5f0);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(10, 143, 212, 0.3);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(10, 143, 212, 0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(10, 143, 212, 0.5);
+  }
+}
+
+.m360-badge-icon {
+  font-size: 1.5rem;
+}
+
+/* Award Content */
+.m360-award-content {
+  padding: 1.5rem;
+}
+
+.m360-award-title {
+  font-family: var(--ff-head, 'Syne', sans-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--deep, #032d55);
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.m360-award-description {
+  color: var(--muted, #4a7a9b);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.m360-award-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: gap 0.3s ease;
+}
+
+.m360-learn-more {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent, #0a8fd4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.m360-arrow-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent, #0a8fd4);
+  transition: transform 0.3s ease;
+}
+
+.m360-award-link:hover {
+  gap: 0.75rem;
+}
+
+.m360-award-link:hover .m360-arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Background Decorations */
+.m360-awards-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.m360-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(10, 143, 212, 0.05), transparent);
+}
+
+.circle-1 {
+  width: 400px;
+  height: 400px;
+  top: -200px;
+  right: -100px;
+}
+
+.circle-2 {
+  width: 300px;
+  height: 300px;
+  bottom: 50px;
+  left: -150px;
+}
+
+.circle-3 {
+  width: 200px;
+  height: 200px;
+  top: 40%;
+  right: 20%;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .m360-awards-grid {
+    gap: 1.5rem;
+  }
+  
+  .m360-award-image-container {
+    height: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .m360-awards-section {
+    padding: 3rem 1rem;
+  }
+  
+  .m360-awards-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .m360-award-image-container {
+    height: 240px;
+  }
+  
+  .m360-award-title {
+    font-size: 1rem;
+  }
+  
+  .m360-award-description {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 580px) {
+  .m360-award-image-container {
+    height: 200px;
+  }
+  
+  .m360-award-badge {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .m360-badge-icon {
+    font-size: 1.2rem;
+  }
+  
+  .m360-award-content {
+    padding: 1rem;
+  }
+}
+
+
+.m360-award-card {
+  animation: fadeInUp 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  animation-fill-mode: both;
+}
+
+.m360-award-card:nth-child(1) { animation-delay: 0.1s; }
+.m360-award-card:nth-child(2) { animation-delay: 0.2s; }
+.m360-award-card:nth-child(3) { animation-delay: 0.3s; }

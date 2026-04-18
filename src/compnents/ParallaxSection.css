@@ -1,0 +1,348 @@
+/* components/ParallaxSection.css */
+.m360-parallax-section {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+/* Animated Background */
+.m360-parallax-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background: linear-gradient(135deg, #0a0a2a 0%, #1a1a4a 25%, #0a2a4a 50%, #1a3a5a 75%, #0a0a2a 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  overflow: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
+}
+
+/* Gradient Orbs */
+.m360-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.4;
+  animation: floatOrb 20s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(58, 181, 240, 0.8), rgba(10, 143, 212, 0.3));
+  top: -150px;
+  left: -150px;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(126, 207, 245, 0.7), rgba(58, 181, 240, 0.2));
+  bottom: -200px;
+  right: -200px;
+  animation-delay: 5s;
+}
+
+.orb-3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(10, 143, 212, 0.6), rgba(3, 45, 85, 0.4));
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: 10s;
+}
+
+.orb-4 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(58, 181, 240, 0.5), rgba(126, 207, 245, 0.2));
+  top: 70%;
+  left: 20%;
+  animation-delay: 15s;
+}
+
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(50px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-30px, 30px) scale(0.9);
+  }
+}
+
+/* Grid Pattern */
+.m360-grid-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(58, 181, 240, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58, 181, 240, 0.08) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Diagonal Lines */
+.m360-diagonal-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(58, 181, 240, 0.05) 0px,
+    rgba(58, 181, 240, 0.05) 2px,
+    transparent 2px,
+    transparent 30px
+  );
+}
+
+/* Dot Pattern */
+.m360-dot-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+    circle at 2px 2px,
+    rgba(58, 181, 240, 0.1) 1px,
+    transparent 1px
+  );
+  background-size: 40px 40px;
+}
+
+/* Animated Waves */
+.m360-waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  pointer-events: none;
+}
+
+.m360-wave-svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  animation: waveMove 10s ease-in-out infinite;
+}
+
+.wave2 {
+  animation-delay: 3s;
+  opacity: 0.7;
+}
+
+@keyframes waveMove {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-50px);
+  }
+}
+
+/* Content Wrapper */
+.m360-parallax-content-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+/* Individual Content Sections */
+.m360-parallax-content {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+}
+
+/* Content Layout - Left Text + Right Image */
+.m360-content-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* Left Text Styles */
+.m360-left-text {
+  text-align: left;
+}
+
+.m360-parallax-badge {
+  display: inline-block;
+  background: rgba(58, 181, 240, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(58, 181, 240, 0.4);
+  color: #7ecff5;
+  padding: 0.5rem 1.25rem;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.m360-parallax-title {
+  font-family: var(--ff-head, 'Syne', sans-serif);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.m360-parallax-highlight {
+  background: linear-gradient(135deg, #7ecff5, #3ab5f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.m360-parallax-desc {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 1.5rem 0;
+  font-weight: 400;
+}
+
+.m360-parallax-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.m360-parallax-btn-primary {
+  background: linear-gradient(135deg, #0a8fd4, #1ca8e8);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: inline-block;
+  box-shadow: 0 4px 15px rgba(10, 143, 212, 0.3);
+}
+
+.m360-parallax-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(10, 143, 212, 0.4);
+}
+
+.m360-parallax-btn-outline {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid rgba(58, 181, 240, 0.5);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.m360-parallax-btn-outline:hover {
+  background: rgba(58, 181, 240, 0.2);
+  border-color: #3ab5f0;
+  transform: translateY(-2px);
+}
+
+/* Right Side - Single Image */
+.m360-right-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.m360-awards-image {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 20px;
+  object-fit: contain;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+.m360-awards-image:hover {
+  transform: scale(1.02);
+  filter: drop-shadow(0 15px 30px rgba(58, 181, 240, 0.3));
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .m360-content-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+  
+  .m360-left-text {
+    text-align: center;
+  }
+  
+  .m360-parallax-btns {
+    justify-content: center;
+  }
+  
+  .m360-awards-image {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .m360-parallax-content {
+    padding: 2rem 1rem;
+  }
+  
+  .m360-awards-image {
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 580px) {
+  .m360-parallax-btns {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .m360-parallax-btn-primary,
+  .m360-parallax-btn-outline {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .m360-awards-image {
+    max-width: 280px;
+  }
+}
